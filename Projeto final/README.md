@@ -254,12 +254,11 @@ Os obstáculos móveis do desafio atravessam os corredores e têm colisão físi
 2. **Controlador local preditivo (MPPI).** O pacote `nav2_mppi_controller` já está disponível no Nav2 1.1.20 instalado. A troca é de configuração (bloco `FollowPath`), com ganho esperado justamente em obstáculos móveis, por respeitar limites de aceleração e avaliar trajetórias futuras. Requer ajuste de `batch_size`/`time_steps` por causa do custo de CPU no Gazebo Classic.
 3. **LiDAR 360° em todos os perfis e ré liberada.** Usar 360°/720 raios também no mapeamento e permitir `min_vel_x < 0` no DWB (ou um comportamento de ré dedicado), para o robô conseguir sair de situação de encurralamento sem gastar tempo girando.
 4. **Skills assíncronas.** Substituir o serviço síncrono `/warehouse_bt/step` por actions com feedback, eliminando o bloqueio de até 5 s dentro do tick da árvore.
-5. **Fusão de odometria no caminho da solução.** O EKF (`robot_localization`) já está configurado na prática 05.1, mas não é usado no bringup do Projeto Final. Fundir rodas + IMU reduziria a dependência do AMCL.
-6. **Costmap local maior e horizonte compatível.** Um costmap local de 5 × 5 m com velocidade de 1.2 m/s deixa pouca margem de antecipação. Aumentar a janela (ou reduzir a velocidade máxima) melhora a previsão de obstáculos.
-7. **Infraestrutura de execução.** Um `systemd`/script de limpeza automática de processos órfãos e um perfil `headless` oficial para máquinas sem GPU eliminam a maior parte dos travamentos observados.
-8. **Instrumentação contínua.** Rodar o `slam_eval` em toda missão (erro RMS de localização contra `/ground_truth/odom`) e registrar a pontuação em CSV permitiria detectar regressões antes da apresentação.
-9. **Concorrência na BT.** Proteger o estado compartilhado entre callbacks ROS e ticks da árvore com sincronização explícita, em vez de depender da ordem de execução do executor single-threaded.
-10. **Extras opcionais.** Câmera estéreo ou LiDAR 3D para detecção de obstáculos fora do plano do LiDAR 2D, e um planejador de trajetória local que considere a dinâmica dos carrinhos (previsão de trajetória).
+5. **Costmap local maior e horizonte compatível.** Um costmap local de 5 × 5 m com velocidade de 1.2 m/s deixa pouca margem de antecipação. Aumentar a janela (ou reduzir a velocidade máxima) melhora a previsão de obstáculos.
+6. **Infraestrutura de execução.** Um `systemd`/script de limpeza automática de processos órfãos e um perfil `headless` oficial para máquinas sem GPU eliminam a maior parte dos travamentos observados.
+7. **Instrumentação contínua.** Rodar o `slam_eval` em toda missão (erro RMS de localização contra `/ground_truth/odom`) e registrar a pontuação em CSV permitiria detectar regressões antes da apresentação.
+8. **Concorrência na BT.** Proteger o estado compartilhado entre callbacks ROS e ticks da árvore com sincronização explícita, em vez de depender da ordem de execução do executor single-threaded.
+9. **Extras opcionais.** Câmera estéreo ou LiDAR 3D para detecção de obstáculos fora do plano do LiDAR 2D, e um planejador de trajetória local que considere a dinâmica dos carrinhos (previsão de trajetória).
 
 ---
 
