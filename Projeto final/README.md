@@ -53,7 +53,17 @@ Clone o repositório (incluindo os pacotes `robot_control`, `warehouse_task_bt`,
 ```bash
 mkdir -p ~/robotica_ws/src
 cd ~/robotica_ws/src
-git clone git@github.com:
+git clone --depth 1 --branch ros2 https://github.com/aws-robotics/aws-robomaker-small-warehouse-world.git
+git clone git@github.com:davihdsantos/warehouse_task_challenge.git
+git clone https://github.com/RaelAbreu/Projetos-Robotica.git
+```
+
+```bash
+mkdir -p ~/robotica_ws/src
+cd ~/robotica_ws/src
+git clone --depth 1 --branch ros2 https://github.com/aws-robotics/aws-robomaker-small-warehouse-world.git
+git clone git@github.com:davihdsantos/warehouse_task_challenge.git
+
 cd ~/robotica_ws
 rosdep install --from-paths src --ignore-src -r -y
 colcon build
