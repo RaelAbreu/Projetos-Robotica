@@ -29,7 +29,7 @@ Solução completa para o **Projeto Final (`warehouse_task_challenge`)** em **RO
 | `src/warehouse_task_bt` | Pacote C++ (`ament_cmake`): executor `bt_executor` (`BehaviorTree.CPP v3` + `PublisherZMQ`) e interface de serviço `BtStep.srv` (`/warehouse_bt/step`). |
 | `src/warehouse_task_challenge` | Pacote oficial do avaliador da Projeto Final(`arena.launch.py`), marcadores visuais, estações e `dynamic_obstacle_manager`. |
 | `src/aws-robomaker-small-warehouse-world` | Mundo 3D AWS RoboMaker Small Warehouse (branch `ros2`). |
-| `ros_exec.sh` / `env_setup.sh` | Scripts auxiliares para configurar `LC_NUMERIC=C`, `RMW_IMPLEMENTATION=rmw_cyclonedds_cpp`, Gazebo paths e workspace. |
+
 
 ---
 
@@ -122,7 +122,7 @@ pkill -9 -f '[g]zserver'; pkill -9 -f '[g]zclient'; pkill -9 -f '[w]arehouse_pla
 ```bash
 cd ~/robotica_ws
 source install/setup.bash
-ros_exec.sh ros2 launch warehouse_task_challenge arena.launch.py
+ros2 launch warehouse_task_challenge arena.launch.py
 ```
 
 ### Terminal 2 — Solução Autônoma (Nav2 + `nav_bridge` + Behavior Tree)
@@ -130,7 +130,7 @@ ros_exec.sh ros2 launch warehouse_task_challenge arena.launch.py
 ```bash
 cd ~/robotica_ws
 source install/setup.bash
-ros_exec.sh ros2 launch robot_control warehouse_solution.launch.py
+ros2 launch robot_control warehouse_solution.launch.py
 ```
 
 Argumentos opcionais do `warehouse_solution.launch.py`:
@@ -154,8 +154,8 @@ Acompanhar eventos e pontuação final:
 ```bash
 cd ~/robotica_ws
 source install/setup.bash
-ros_exec.sh ros2 topic echo /challenge04/events
-ros_exec.sh ros2 topic echo /challenge04/score
+ros2 topic echo /challenge04/events
+ros2 topic echo /challenge04/score
 ```
 
 ---
