@@ -202,10 +202,10 @@ Nos testes automatizados com o avaliador oficial (`dynamic_event.enabled: true`,
 | Eficiência da sequência (`route_efficiency_ratio: 1.0`) | 5.0 | 5.0 |
 | Execução das operações (`T1`–`T7`) | 8.0 | 8.0 |
 | Replanejamento dinâmico (`PACK_A` bloqueada + `T6`/`T7`) | 6.0 | 6.0 |
-| Eficiência temporal | 2.69| 3.0 |
-| **Total** | **29.69** | **30.0** |
+| Eficiência temporal | 2.62| 3.0 |
+| **Total** | **29.62** | **30.0** |
 
-- **Vídeo da execução de sucesso e pontuação:** (https://drive.google.com/file/d/1Wf6ylOACoIAT5hywvrOyXUU5bnZfBDrT/view?usp=sharing)
+- **Vídeo da execução de sucesso e pontuação:** (https://drive.google.com/file/d/1clICWlC6ZpNzOy_k7iDH_Zp7YLvegCGf/view?usp=sharing)
 
 ---
 
