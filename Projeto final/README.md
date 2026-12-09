@@ -123,7 +123,7 @@ pkill -9 -f '[g]zserver'; pkill -9 -f '[g]zclient'; pkill -9 -f '[w]arehouse_pla
 ```bash
 cd ~/robotica_ws
 source install/setup.bash
-./ros_exec.sh ros2 launch warehouse_task_challenge arena.launch.py
+ros_exec.sh ros2 launch warehouse_task_challenge arena.launch.py
 ```
 
 ### Terminal 2 — Solução Autônoma (Nav2 + `nav_bridge` + Behavior Tree)
@@ -131,23 +131,32 @@ source install/setup.bash
 ```bash
 cd ~/robotica_ws
 source install/setup.bash
-./ros_exec.sh ros2 launch robot_control warehouse_solution.launch.py
+ros_exec.sh ros2 launch robot_control warehouse_solution.launch.py
 ```
 
 Argumentos opcionais do `warehouse_solution.launch.py`:
-- `rviz:=true` — abre o RViz2 para visualizar mapa, costmaps e trajetória.
-- `groot:=false` — desativa o servidor ZMQ do Groot para economizar CPU.
 - `auto_start:=false` — aguarda chamada manual a `/challenge04/start`.
 - `params_file:=<caminho>` — permite alternar entre configurações do Nav2 (útil para testes A/B).
 
-### Terminal 3 (Opcional) — Monitoramento
+### Terminal 3 (Opcional) — RVIZ
+
+```bash
+cd ~/robotica_ws
+source install/setup.bash
+ros2 run rviz2 rviz2 \
+  -d /opt/ros/humble/share/nav2_bringup/rviz/nav2_default_view.rviz \
+  --ros-args -p use_sim_time:=true
+```
+
+
+### Terminal 4 (Opcional) — Monitoramento
 
 Acompanhar eventos e pontuação final:
 ```bash
 cd ~/robotica_ws
 source install/setup.bash
-./ros_exec.sh ros2 topic echo /challenge04/events
-./ros_exec.sh ros2 topic echo /challenge04/score
+ros_exec.sh ros2 topic echo /challenge04/events
+ros_exec.sh ros2 topic echo /challenge04/score
 ```
 
 ---
