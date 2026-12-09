@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Arvore de Comportamentos (BehaviorTree.CPP v3) para o Planejamento de Tarefas da Prova 04.
+  Pode ser aberta/editada no Groot / Groot2 e monitorada ao vivo via ZMQ (groot:=true).
+
+  - MissaoSupervisor (ReactiveFallback): prioriza pedido de reinicio (/warehouse_planner/restart_mission)
+    sobre a execucao normal da missao.
+  - ExecutionLoop (ReactiveFallback): a cada tick verifica se a prova terminou ou se o plano
+    precisa ser refeito (evento dinamico DYNAMIC_CHANGE). Quando o plano fica desatualizado,
+    HandleDynamicEvent interrompe imediatamente a navegacao em curso (halt), recalcula a rota
+    otima por Programacao Dinamica e envia submit_plan + replan_ack antes de retomar.
+-->
+<root main_tree_to_execute="WarehouseMission">
+  <BehaviorTree ID="WarehouseMission">
+    <ReactiveFallback name="MissionSupervisor">
+      <Sequence name="HandleRestart">
+        <IsRestartRequested name="RestartRequested?"/>
+        <PerformRestart name="ResetAndReturnHome"/>
+      </Sequence>
+
+      <Sequence name="StartupAndRun">
+        <WaitMissionAndNav name="WaitSystemReady"/>
+        <StartChallenge name="StartChallenge"/>
+        <ReactiveFallback name="ExecutionLoop">
+          <IsChallengeFinished name="MissionFinished?"/>
+
+          <ReactiveSequence name="HandleDynamicEvent">
+            <Inverter name="NeedPlanOrReplan?">
+              <IsPlanUpToDate name="PlanUpToDate?"/>
+            </Inverter>
+            <Sequence name="PlanAndAck">
+              <FetchAndSubmitPlan name="ComputeAndSubmitOptimalPlan"/>
+              <ConfirmReplanIfDynamic name="AckDynamicReplan"/>
+            </Sequence>
+          </ReactiveSequence>
+
+          <Sequence name="ExecuteNextTask">
+            <SelectNextTask name="SelectNextTask"/>
+            <Fallback name="ArriveAtStation">
+              <IsAlreadyAtStation name="AlreadyAtStation?"/>
+              <Sequence name="NavigateSequence">
+                <RequestStationNav name="PublishNavigateCmd"/>
+                <RetryUntilSuccessful num_attempts="5" name="RetryNav2">
+                  <NavigateToStation name="Nav2NavigateToStation"/>
+                </RetryUntilSuccessful>
+                <WaitEvaluatorArrived name="WaitArrivedEvent"/>
+              </Sequence>
+            </Fallback>
+            <CompleteCurrentTask name="PublishCompleteCmd"/>
+          </Sequence>
+        </ReactiveFallback>
+      </Sequence>
+    </ReactiveFallback>
+  </BehaviorTree>
+
+  <!-- Modelos das folhas para abertura e edicao no Groot / Groot2 -->
+  <TreeNodesModel>
+    <Condition ID="IsRestartRequested"/>
+    <Action ID="PerformRestart"/>
+    <Action ID="WaitMissionAndNav"/>
+    <Action ID="StartChallenge"/>
+    <Condition ID="IsChallengeFinished"/>
+    <Condition ID="IsPlanUpToDate"/>
+    <Action ID="FetchAndSubmitPlan"/>
+    <Action ID="ConfirmReplanIfDynamic"/>
+    <Action ID="SelectNextTask"/>
+    <Condition ID="IsAlreadyAtStation"/>
+    <Action ID="RequestStationNav"/>
+    <Action ID="NavigateToStation"/>
+    <Action ID="WaitEvaluatorArrived"/>
+    <Action ID="CompleteCurrentTask"/>
+  </TreeNodesModel>
+</root>
